@@ -47,25 +47,6 @@ import { CartDrawerComponent } from './cart-drawer.component';
           </ul>
 
           <div class="d-flex align-items-center gap-3">
-            @if (auth.isAuthenticated()) {
-            <div ngbDropdown class="d-inline-block">
-              <button
-                class="btn btn-outline-light btn-sm dropdown-toggle"
-                ngbDropdownToggle
-              >
-                {{ auth.currentUser()?.username }}
-              </button>
-              <div ngbDropdownMenu>
-                <button ngbDropdownItem routerLink="/checkout">
-                  My Orders
-                </button>
-                <button ngbDropdownItem (click)="auth.logout()">Logout</button>
-              </div>
-            </div>
-            } @else {
-            <a class="btn btn-primary" routerLink="/login">Login</a>
-            }
-
             <button
               class="btn btn-primary position-relative"
               (click)="openCart()"
@@ -79,6 +60,22 @@ import { CartDrawerComponent } from './cart-drawer.component';
               </span>
               }
             </button>
+
+            @if (auth.isAuthenticated()) {
+            <div ngbDropdown class="d-inline-block">
+              <button class="btn btn-primary dropdown-toggle" ngbDropdownToggle>
+                {{ auth.user()?.username }}
+              </button>
+              <div ngbDropdownMenu>
+                <button ngbDropdownItem routerLink="/checkout">
+                  My Orders
+                </button>
+                <button ngbDropdownItem (click)="auth.logout()">Logout</button>
+              </div>
+            </div>
+            } @else {
+            <a class="btn btn-primary" routerLink="/login">Login</a>
+            }
           </div>
         </div>
       </div>

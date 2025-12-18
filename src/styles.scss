@@ -4,7 +4,7 @@
 $bootstrap-icons-font-dir: "bootstrap-icons/font/fonts";
 
 // Import the Sass files as usual
-@import "bootstrap-icons/font/bootstrap-icons";
+@use "bootstrap-icons/font/bootstrap-icons";
 
 body {
   font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;

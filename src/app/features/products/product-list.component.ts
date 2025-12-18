@@ -4,7 +4,7 @@ import { ProductCardComponent } from '@shared/ui/product-card.component';
 import { NgbAlertModule } from '@ng-bootstrap/ng-bootstrap';
 import { CartService } from '@core/services/cart.service';
 import { httpResource } from '@angular/common/http';
-import { Product } from '@core/models';
+import { ProductUI } from '@core/models';
 import { environment } from '@env/environment';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
@@ -49,7 +49,7 @@ export class ProductListComponent {
   pageSize = 8;
   displayLimit = signal(8);
 
-  productsResource = httpResource<Product[]>(
+  productsResource = httpResource<ProductUI[]>(
     () => `${environment.apiUrl}/products?limit=${this.displayLimit()}`
   );
 

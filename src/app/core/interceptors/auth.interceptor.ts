@@ -1,10 +1,12 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { AuthService } from '@core/services/auth.service';
+import { ToastService } from '@core/services/toast.service';
 import { catchError, throwError } from 'rxjs';
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
-  const auth = inject(AuthService);
+  const authService = inject(AuthService);
+  const toastService = inject(ToastService);
   const token = localStorage.getItem('auth_token');
 
   const cloned = token
@@ -14,7 +16,10 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   return next(cloned).pipe(
     catchError((error) => {
       if (error.status === 401) {
-        auth.logout();
+        if (!request.url.includes('/auth/login')) {
+          authService.logout();
+          toastService.show('Session expired. Please login again.', 'info');
+        }
       }
       return throwError(() => error);
     })

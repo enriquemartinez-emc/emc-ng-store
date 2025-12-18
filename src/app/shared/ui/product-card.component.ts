@@ -45,6 +45,6 @@ import { NgbRatingModule } from '@ng-bootstrap/ng-bootstrap';
   `,
 })
 export class ProductCardComponent {
-  product = input.required<ProductUI>(); // Signal Input
-  addToCart = output<ProductUI>(); // New Output API
+  product = input.required<ProductUI>();
+  addToCart = output<ProductUI>();
 }

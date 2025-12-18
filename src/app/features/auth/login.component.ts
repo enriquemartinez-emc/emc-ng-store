@@ -27,7 +27,7 @@ import { Router } from '@angular/router';
               name="username"
               [formControl]="username"
               required
-              placeholder="mor_2314"
+              placeholder="johnd"
             />
           </div>
           <div class="mb-3">
@@ -38,7 +38,7 @@ import { Router } from '@angular/router';
               name="password"
               [formControl]="password"
               required
-              placeholder="83r5^_"
+              placeholder="m38rmF$"
             />
           </div>
 
@@ -54,7 +54,7 @@ import { Router } from '@angular/router';
         </form>
 
         <div class="mt-3 text-center small text-muted">
-          Demo Creds: mor_2314 / 83r5^_
+          Demo Creds: johnd / m38rmF$
         </div>
       </div>
     </div>

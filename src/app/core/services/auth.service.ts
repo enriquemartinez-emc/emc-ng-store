@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, httpResource } from '@angular/common/http';
 import {
   Login as LoginRequest,
   LoginResponse as AuthResponse,
@@ -6,21 +6,22 @@ import {
 } from '@core/models';
 import { tap } from 'rxjs';
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
-import { environment } from '@env/environment';
+
 import { Router } from '@angular/router';
 import { API_URL } from '@app/app.config';
+import { ToastService } from '@core/services/toast.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
   private readonly baseUrl = inject(API_URL);
+  private toastService = inject(ToastService);
   private readonly TOKEN_KEY = 'auth_token';
 
   private token = signal<string | undefined | null>(
     localStorage.getItem(this.TOKEN_KEY)
   );
-  currentUser = signal<User | null>(null);
 
   isAuthenticated = computed(() => !!this.token());
 
@@ -39,16 +40,22 @@ export class AuthService {
       .pipe(
         tap((response) => {
           this.token.set(response.token);
-          // In a real app, you'd fetch the user profile here too
         })
       );
   }
 
   logout() {
     this.token.set(null);
-    this.currentUser.set(null);
     localStorage.removeItem('auth_token');
+    this.toastService.show('User is logged out', 'success');
     this.router.navigate(['/products']);
-    console.log('User logged out successfully');
   }
+
+  userResource = httpResource<User>(() => {
+    const currentToken = this.token();
+    if (!currentToken) return undefined; // Returns undefined if no token, no request made
+    return `${this.baseUrl}/users/1`; // Simulating user ID 1 for this demo
+  });
+
+  user = computed(() => this.userResource.value());
 }

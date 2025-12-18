@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-//import { authGuard } from '@core/guards/auth.guard';
+import { authGuard } from '@core/guards/auth.guard';
 import { MainLayoutComponent } from '@shared/ui/main-layout.component';
 
 export const routes: Routes = [
@@ -24,22 +24,14 @@ export const routes: Routes = [
           ),
         title: 'Product Details',
       },
-      //   {
-      //     path: 'cart',
-      //     loadComponent: () =>
-      //       import('@features/cart/cart-page.component').then(
-      //         (m) => m.CartPageComponent
-      //       ),
-      //     title: 'Your Shopping Cart',
-      //   },
-      //   {
-      //     path: 'checkout',
-      //     loadComponent: () =>
-      //       import('@features/checkout/checkout.component').then(
-      //         (m) => m.CheckoutComponent
-      //       ),
-      //     canActivate: [authGuard],
-      //   },
+      {
+        path: 'checkout',
+        loadComponent: () =>
+          import('@features/checkout/checkout.component').then(
+            (m) => m.CheckoutComponent
+          ),
+        canActivate: [authGuard],
+      },
     ],
   },
   {
