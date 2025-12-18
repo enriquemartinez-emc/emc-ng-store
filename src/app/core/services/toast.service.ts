@@ -8,7 +8,7 @@ export interface Toast {
 
 @Injectable({ providedIn: 'root' })
 export class ToastService {
-  toasts = signal<Toast[]>([]);
+  readonly toasts = signal<Toast[]>([]);
 
   show(message: string, type: Toast['type'] = 'success') {
     const toast: Toast = { message, type };

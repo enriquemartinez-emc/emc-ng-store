@@ -32,7 +32,7 @@ import { RouterLink } from '@angular/router';
           </span>
         </div>
         <button class="btn border-0" (click)="cart.removeItem(item.id!)">
-          <i class="bi bi-trash"></i>
+          <i class="bi bi-trash3"></i>
         </button>
       </div>
       } @empty {
